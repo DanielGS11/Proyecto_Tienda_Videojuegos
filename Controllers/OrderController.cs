@@ -188,6 +188,9 @@ public class OrderController : ControllerBase
     [HttpPost("AddProductToOrder/product/{productId}/order/{orderId}")]
     public async Task<IActionResult> AddProductToOrder(int productId, int orderId, int quantity)
     {
+        if (quantity <= 0)
+            return BadRequest("The quantity cannot be below 1");
+
         var order = await _context.Orders.Include(o => o.OrderedProducts).Include(o => o.Receipt).FirstOrDefaultAsync(o => o.Id == orderId);
 
         if (order is null)
